@@ -1,0 +1,3 @@
+# Las dos rutinas que el BASIC llama con USR0. Lo demas sale de seguir el flujo.
+0xDC20   # USR0 de AUTOEXEC.BAS (DEFUSR0=&HDC20, linea 150): el candado y, si pasa, el dibujo del titulo
+0xDB00   # USR0 de NO1, NO2 y NO3 (DEFUSR0=&HDB00, linea 20): pinta un dibujo

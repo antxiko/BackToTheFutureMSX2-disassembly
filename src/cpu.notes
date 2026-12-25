@@ -1,0 +1,128 @@
+# Back to the Future (Pony, 1986; programa de Data West): el codigo maquina, CPU.OBJ. Los nombres y los comentarios son nuestros.
+
+B 0xdb00 ===== CPU.OBJ: PINTAR UN DIBUJO DEL DISCO, Y EL CANDADO =====
+B 0xdb00 Es todo el codigo maquina del juego: 334 bytes que AUTOEXEC.BAS carga en 0xDB00 (linea 150). Lo demas es BASIC.
+B 0xdb00 
+B 0xdb00 El BASIC deja en 0xDC00 el primer sector del dibujo (lo calcula en su linea 1040: cluster x 2 + 8, sacado de la ficha del fichero
+B 0xdb00 abierto), en 0xDC02 la columna y en 0xDC04 la fila donde va, y llama con USR0. El dibujo se lee por sectores absolutos, sin pasar por el
+B 0xdb00 sistema de ficheros, y se pinta mientras llega: por columnas, de arriba abajo, cada punto con una orden PSET del VDP.
+B 0xdb00 
+B 0xdb00 EL DIBUJO (0xD900 es el sector leido): los siete bytes de cabecera de BSAVE, que no se miran; ancho en 0xD907 (el alto delante); alto en
+B 0xdb00 0xD909-0xD90A; y desde 0xD90B los puntos por parejas: bits 7-5 un color, 4-2 el otro, 1-0 las veces (0: van en el byte que sigue).
+B 0xdb00 
+B 0xdb00 LOS REGISTROS mientras pinta. Juego de detras: C el puerto 0x99, H la fila, L los puntos que faltan en la columna, D y E los dos colores,
+B 0xdb00 B las veces. Juego de delante: DE por donde va el sector.
+L 0xdb00 pinta_dibujo
+C 0xdb00 Nadie debe tocar el VDP entre las dos mitades de cada escritura
+C 0xdb01 Los registros que espera de vuelta el BASIC
+C 0xdb04 El primer sector del dibujo
+C 0xdb07 El ancho: aqui el byte alto va delante
+C 0xdb0e Columnas que faltan
+C 0xdb12 Se salta el byte alto del alto, que siempre es 0
+C 0xdb13 El alto
+C 0xdb18 Al juego de detras
+C 0xdb19 L: los puntos que tiene cada columna
+C 0xdb1a H: la fila de arriba (36; en el titulo, 1 para el rotulo)
+C 0xdb1e El puerto del VDP segun la BIOS del ordenador: 0x98...
+C 0xdb21 ...mas uno, el de los registros
+C 0xdb24 Nadie lee esta copia del alto
+C 0xdb25 La primera columna: 8 en el titulo, 10 en la aventura
+C 0xdb28 La columna por la que va
+C 0xdb2b Registro 36: la columna de destino, el byte bajo
+C 0xdb31 Registro 37: el byte alto (la pantalla tiene 512 de ancho)
+C 0xdb37 Justo antes del primer byte de puntos
+L 0xdb3a otra_pareja
+C 0xdb3a El byte de la pareja
+C 0xdb3f El primer color, de los bits 7-5 a los 2-0
+C 0xdb45 Y el segundo, de los bits 4-2
+C 0xdb4b Las veces, de 1 a 3
+C 0xdb4e Con 0...
+C 0xdb51 ...las veces son el byte siguiente (0 vale por 256)
+L 0xdb55 con_las_veces
+L 0xdb56 dos_puntos
+C 0xdb56 Registro 38: la fila
+C 0xdb5c Registro 44: el primer color
+C 0xdb62 Registro 45 a cero: destino en la VRAM normal
+C 0xdb67 Registro 46, 0x50: PSET, un punto. No espera a que el VDP acabe
+C 0xdb71 La fila de debajo
+C 0xdb73 Se ha acabado la columna: a la siguiente
+C 0xdb76 El segundo punto de la pareja, igual, con el otro color
+C 0xdb8a Y otra fila mas
+C 0xdb8c Si el alto es impar, la pareja se parte entre dos columnas
+C 0xdb8f La pareja, tantas veces como dice
+C 0xdb92 El final lo decide siguiente_columna
+L 0xdb94 siguiente_byte
+C 0xdb94 El byte que sigue en 0xD900-0xDAFF
+C 0xdb99 Pasado el ultimo...
+C 0xdb9b ...se lee otro sector y se empieza por 0xD900
+L 0xdb9e coge_byte
+L 0xdba0 lee_sector
+C 0xdba0 El disco necesita las interrupciones
+C 0xdba1 Los dos juegos de registros, a salvo
+C 0xdba7 BDOS 0x1A: donde dejar lo que se lea
+C 0xdbaf El sector que toca...
+C 0xdbb3 ...y el siguiente, apuntado para la proxima
+C 0xdbb9 BDOS 0x2F: leer sectores absolutos
+C 0xdbbb Uno, de la unidad A
+C 0xdbc7 Vuelve al principio del sector
+C 0xdbca Otra vez con el VDP
+L 0xdbcc siguiente_columna
+C 0xdbcc La columna de al lado
+C 0xdbd3 Registros 36 y 37, como al empezar
+C 0xdbdf Una columna menos
+C 0xdbe8 No queda ninguna: se acabo
+C 0xdbea La fila de arriba otra vez...
+C 0xdbee ...y la columna entera por pintar
+L 0xdbf3 acaba
+C 0xdbf3 Al juego de delante
+C 0xdbf4 Tira la vuelta a dos_puntos: sale directamente al BASIC
+C 0xdbf5 Los tres del principio
+D 0xdbfa 0xdc00 acaba_repetido Los seis bytes finales otra vez, detras del ret: no se llega
+D 0xdc00 0xdc02 sector El sector que toca leer del dibujo. Lo pone el BASIC con POKE (NO1, 1045; en el titulo es el 12, AUTOEXEC 155)
+D 0xdc02 0xdc04 columna_0 La columna donde empieza el dibujo: 8, y 10 desde la linea 175 de AUTOEXEC
+D 0xdc04 0xdc05 fila_0 La fila: 1 en el titulo, 36 en la aventura
+D 0xdc05 0xdc07 columna La columna por la que va
+D 0xdc07 0xdc09 columnas_que_faltan 377 en todos los dibujos menos el del titulo, 495
+D 0xdc09 0xdc0a alto El alto del dibujo: 110 o 111; el titulo, 145
+D 0xdc0a 0xdc11 sin_usar No los usa nadie
+D 0xdc11 0xdc1f variables_del_basic Las catorce variables que pasan de un programa a otro (linea 7200): AD DE BF DA EI PA SC SS TU VD PM TT HEC TE. A partir de la siguiente, las doce cosas del equipaje
+D 0xdc1f 0xdc20 equipaje MOT(0). Las otras once caen encima de la rutina que sigue: cuando se guardan, el candado ya ha pasado y no hace falta
+
+B 0xdc20 ===== EL CANDADO =====
+B 0xdc20 Lee el sector 10 del disco, uno de los siete del directorio (las fichas 80 a 95, que el juego no usa) y busca 0xF5, 0xF6 y 0xF7 en su primer
+B 0xdc20 byte, el de en medio y el ultimo. Si se han copiado los ficheros uno a uno a otro disco, ese sector sale en blanco y el juego se cuelga aqui.
+B 0xdc20 El BASIC guarda despues las once ultimas cosas del equipaje en 0xDC20-0xDC2A, encima de esta rutina: solo sirve una vez.
+L 0xdc20 candado
+C 0xdc20 BDOS 0x1A: el sector, en 0xDD00
+C 0xdc28 El sector 10...
+C 0xdc2b ...uno, de la unidad A
+C 0xdc2e BDOS 0x2F: leer sectores absolutos
+C 0xdc36 El primer byte
+C 0xdc37 0xF5: en un disco al dar formato es una marca
+C 0xdc3b El byte 256
+C 0xdc40 Tiene que ser 0xF6
+C 0xdc44 255 mas alla: el ultimo del sector
+C 0xdc47 Y este, 0xF7
+C 0xdc49 Es el disco bueno: pinta el titulo y vuelve al BASIC desde ahi
+L 0xdc4c cuelga
+C 0xdc4c Copia: aqui se queda para siempre, sin decir nada
+C 0xdb02 Tambien lleva la cuenta por el sector
+C 0xdb0a D: 0 o 1
+C 0xdb0c E: el byte bajo, 377 = 0x179
+C 0xdb14 Para volver a cargarlo en cada columna
+C 0xdb22 Se queda en C para todos los out
+C 0xdb2d 0xA4: el registro 36 con el bit de escribir
+C 0xdb3d A pintar, con los registros del VDP
+C 0xdb42 Un color de 0 a 7
+C 0xdb48 De 0 a 7 tambien
+C 0xdb55 B: lo que cuenta el djnz de 0xDB8F
+C 0xdb97 A la segunda mitad del sector, 0xDA00
+C 0xdb9e En A, y DE se queda en el
+C 0xdba9 El sector, en 0xD900-0xDAFF
+C 0xdbac La entrada del BDOS cuando se trabaja en BASIC
+C 0xdbd9 Las columnas pasan de 255: hacen falta los dos bytes
+C 0xdbe3 Las que quedan
+C 0xdbf8 El BASIC las quiere abiertas
+C 0xdc33 El primer byte leido
+C 0xdc39 No es el disco bueno
+C 0xdc42 Tampoco

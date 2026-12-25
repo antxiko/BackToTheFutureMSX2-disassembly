@@ -1,0 +1,190 @@
+AUTOEXEC.BAS	1	1	La orden para volver a grabar el programa, a mano desde el editor	The command to save the program again, by hand from the editor
+AUTOEXEC.BAS	100	120	El letrero del programador: «Buck to the future» (así, con u), STARTUP, (C)DATA WEST PONICA NEWON	The programmer's label: "Buck to the future" (sic), STARTUP, (C)DATA WEST PONICA NEWON
+AUTOEXEC.BAS	130	133	Reserva la memoria de 0xDA00 en adelante para el código máquina; los errores van a la 450 y CTRL+STOP no hace nada	Keeps the memory from 0xDA00 up for the machine code; errors go to 450 and CTRL+STOP does nothing
+AUTOEXEC.BAS	135	141	Todas las variables, enteras; SCREEN 7 (512 x 212, 16 colores) en negro	All variables are integers; SCREEN 7 (512 x 212, 16 colours) in black
+AUTOEXEC.BAS	143	147	La paleta: solo se usan ocho colores, los ocho que salen de encender o apagar del todo el rojo, el verde y el azul	The palette: only eight colours are used, the eight you get by turning red, green and blue fully on or off
+AUTOEXEC.BAS	150	150	Carga CPU.OBJ; USR0 es 0xDC20, el candado	Loads CPU.OBJ; USR0 is 0xDC20, the lock
+AUTOEXEC.BAS	155	155	Para el dibujo del título: sector 12 (PIC0 tiene que ser el primer fichero del disco), columna 8, fila 1	For the title picture: sector 12 (PIC0 must be the first file on the disk), column 8, row 1
+AUTOEXEC.BAS	160	160	Abre la pantalla gráfica para escribir en ella	Opens the graphics screen for writing
+AUTOEXEC.BAS	170	170	Candado y título; espera una tecla; pregunta si seguir la partida grabada, borra la derecha del título (los créditos) y pone el Yes / No	Lock and title; waits for a key; asks whether to go on with the saved game, wipes the right side of the title (the credits) and shows the Yes / No
+AUTOEXEC.BAS	175	175	Los dibujos que vienen van en la columna 10, fila 36, debajo del rótulo del título, que ya no se borra	The pictures to come go at column 10, row 36, under the title lettering, which is never wiped again
+AUTOEXEC.BAS	180	180	No: escena 1 y a NO1	No: scene 1 and on to NO1
+AUTOEXEC.BAS	190	190	Sí: lee SAVE. Tiene que empezar por BTTFb; detrás van catorce variables y las doce cosas del equipaje	Yes: reads SAVE. It must start with BTTFb; after it come fourteen variables and the twelve pieces of luggage
+AUTOEXEC.BAS	200	200	Un comentario, y no debería serlo: aquí las variables sueltas (SC=VR(7) y las demás) tomaban lo leído. Al estar anulada, SC vale 0 en las tres líneas que siguen	A comment, and it should not be one: here the loose variables (SC=VR(7) and the rest) took what was read. As it is disabled, SC is 0 in the three lines that follow
+AUTOEXEC.BAS	205	205	Las deja en la memoria para el programa que sigue	Leaves them in memory for the next program
+AUTOEXEC.BAS	210	210	Siempre va a NO1, porque SC es 0. Funciona porque NO1 pasa a NO2 las escenas de la 16 en adelante, y NO2 a NO3 las de la 32	It always goes to NO1, because SC is 0. It works because NO1 hands scenes 16 and up to NO2, and NO2 those from 32 up to NO3
+AUTOEXEC.BAS	220	220	No se llega nunca (SC es 0): pedir el disco 2 e ir directo a NO3	Never reached (SC is 0): ask for disk 2 and go straight to NO3
+AUTOEXEC.BAS	230	230	No se llega nunca: ir directo a NO2	Never reached: go straight to NO2
+AUTOEXEC.BAS	240	345	La pregunta Yes / No: el cursor es una barra azul en XOR; arriba y abajo la mueven y RETURN acepta. S1 = 0 es que sí	The Yes / No question: the cursor is a blue XOR bar; up and down move it and RETURN accepts. S1 = 0 means yes
+AUTOEXEC.BAS	350	400	Restos: aquí se leía un dibujo de otra manera, con una cabecera BTTFa y USR1. Nadie llama a esta rutina, y la 360 la corta con un RETURN	Leftovers: this used to read a picture in another way, with a BTTFa header and USR1. Nobody calls this routine, and 360 cuts it off with a RETURN
+AUTOEXEC.BAS	410	440	Escribir un texto; borrar el centro de la pantalla; esperar una tecla	Write a text; wipe the middle of the screen; wait for a key
+AUTOEXEC.BAS	450	480	Los errores: 69 (error de lectura; el aviso dice que no hay disco) y 53 (fichero que no está), avisa y reintenta; cualquier otro, reintenta sin decir nada	Errors: 69 (read error; the warning says there is no disk) and 53 (missing file), warns and tries again; any other, tries again without a word
+AUTOEXEC.BAS	600	600	CTRL+STOP: nada	CTRL+STOP: nothing
+AUTOEXEC.BAS	1000	1020	Las variables a 0xDC11-0xDC1E y el equipaje a 0xDC1F-0xDC2A, encima de la rutina del candado	The variables to 0xDC11-0xDC1E and the luggage to 0xDC1F-0xDC2A, on top of the lock routine
+NO1	10	30	Preparativos: memoria, USR0 (pintar un dibujo), errores a la 45000, variables de vuelta de la memoria (7000)	Set-up: memory, USR0 (draw a picture), errors to 45000, variables back from memory (7000)
+NO2	1	1	La orden para volver a grabar el programa	The command to save the program again
+NO3	1	1	La orden para volver a grabar el programa	The command to save the program again
+NO2	5	35	Preparativos, y si toca, pide el disco 2 (46000)	Set-up, and asks for disk 2 if needed (46000)
+NO3	10	30	Preparativos, como en NO1	Set-up, as in NO1
+NO2	40	47	La paleta, otra vez	The palette, again
+NO3	40	47	La paleta, otra vez	The palette, again
+NO*	60	60	Las doce órdenes del menú: mirar, enseñar, hablar, decir, escuchar, preguntar, buscar, coger, ir, usar, no hacer nada y SAVE	The twelve orders of the menu: look, show, talk, say, listen, ask, search, take, go, use, do nothing and SAVE
+NO1	65	65	De la escena 16 en adelante, a NO2	From scene 16 on, to NO2
+NO1	70	70	A la escena SC, de la 1 a la 15	To scene SC, 1 to 15
+NO2	65	65	De la 32 en adelante, a NO3. También es la salida de la escena 21 sin haber salvado al padre, que pone SC = 39	From 32 on, to NO3. It is also the way out of scene 21 without having saved the father, which sets SC = 39
+NO2	70	70	A la escena SC, de la 16 a la 31	To scene SC, 16 to 31
+NO3	70	70	A la escena SC, de la 32 a la 56	To scene SC, 32 to 56
+NO1	100	105	Un menú: lee cuántas opciones hay y las escribe a la derecha, una por renglón	A menu: reads how many options there are and writes them on the right, one per line
+NO1	110	210	Elegir: la barra azul (XOR) sube y baja con el cursor y da la vuelta; RETURN acepta. Devuelve L, desde 1. En el equipaje (CL = 1) no borra el menú	Choosing: the blue bar (XOR) goes up and down with the cursor keys and wraps round; RETURN accepts. Returns L, from 1. While packing (CL = 1) it does not wipe the menu
+NO2	90	105	Un menú: lee cuántas opciones hay y las escribe a la derecha	A menu: reads how many options there are and writes them on the right
+NO3	90	105	Un menú: lee cuántas opciones hay y las escribe a la derecha	A menu: reads how many options there are and writes them on the right
+NO2	110	210	Elegir, como en NO1	Choosing, as in NO1
+NO3	110	210	Elegir, como en NO1	Choosing, as in NO1
+NO*	300	300	Borra la zona de los textos, de la fila 160 abajo	Wipes the text area, from row 160 down
+NO*	500	620	La pregunta Yes / No. S1 = 0 es que sí. La barra empieza donde se quedó en la pregunta anterior	The Yes / No question. S1 = 0 means yes. The bar starts where the previous question left it
+NO*	1000	1070	Pintar el dibujo PN: borra el hueco, abre el fichero solo para saber su primer cluster (bytes 26 y 27 de su ficha), lo pasa a sector y llama a 0xDB00	Draw picture PN: wipes the space, opens the file only to learn its first cluster (bytes 26 and 27 of its record), turns it into a sector and calls 0xDB00
+NO*	2000	2000	Escribir MS$: empieza en hiragana; con C = 1 (las opciones de un menú) no deja margen	Write MS$: starts in hiragana; with C = 1 (menu options) it leaves no margin
+NO*	2010	2050	Letra a letra: una raya baja cambia entre hiragana y katakana; en hiragana, a cada letra le resta o suma 32	Letter by letter: an underscore switches between hiragana and katakana; in hiragana, 32 is taken from or added to each letter
+NO*	2060	2090	Seis abreviaturas: め año, も mes, や día, ゆ hora, よ minuto, ら segundo	Six abbreviations: め year, も month, や day, ゆ hour, よ minute, ら second
+NO*	2100	2140	La escribe; a las 40 letras salta de renglón, aunque parta una palabra	Writes it; after 40 letters it starts a new line, even in the middle of a word
+NO*	3000	3000	Borra el menú	Wipes the menu
+NO*	4000	4020	Pide la barra espaciadora, la espera y borra los textos	Asks for the space bar, waits for it and wipes the texts
+NO1	5000	5030	SAVE: mira que el fichero sea de este juego (BTTFb), lo borra y escribe uno nuevo. Si no lo es, ERROR 63: pitidos sin fin (45050)	SAVE: checks that the file belongs to this game (BTTFb), deletes it and writes a new one. If it does not, ERROR 63: endless beeps (45050)
+NO2	5000	5040	SAVE, igual; de la escena 20 en adelante pide el disco 1 antes y el 2 después	SAVE, the same; from scene 20 on it asks for disk 1 first and disk 2 afterwards
+NO3	5000	5040	SAVE, igual; pide el disco 1 antes y el 2 después	SAVE, the same; asks for disk 1 first and disk 2 afterwards
+NO*	6000	6000	Volver sin hacer nada: es lo que hacen las órdenes que no sirven en una escena	Return doing nothing: this is what the orders that are of no use in a scene do
+NO*	7000	7500	Las catorce variables y el equipaje, de la memoria al programa (7000) y al revés (7200)	The fourteen variables and the luggage, from memory to the program (7000) and back (7200)
+NO1	10000	10050	ESCENA 1, el laboratorio de Doc (PIC1). El teléfono suena; de las once órdenes, ocho hacen algo	SCENE 1, Doc's laboratory (PIC1). The phone rings; eight of the eleven orders do something
+NO1	10150	10180	Mirar el reloj o la televisión: las noticias hablan del plutonio robado	Look at the clock or the television: the news talks about the stolen plutonium
+NO1	10200	10210	Contestar: Doc cita a Marty a la 1:15 en el aparcamiento. Y al instituto	Answer: Doc asks Marty to come to the car park at 1:15. And off to school
+NO1	10230	10286	Escuchar, buscar a Doc o al perro, y coger el teléfono, que es contestar	Listen, search for Doc or the dog, and take the phone, which is the same as answering
+NO1	10300	10400	Irse o no hacer nada: DE = 1, no se ha hablado con Doc. Usar: el teléfono, o el amplificador, que lo lanza por los aires	Leave or do nothing: DE = 1, he has not talked to Doc. Use: the phone, or the amplifier, which blows him off his feet
+NO1	10900	10900	Al instituto, corriendo	Off to school, in a hurry
+NO1	11000	11520	El instituto: tarde, con Strickland (PIC2), y la prueba del grupo (PIC3)	School: late, with Strickland (PIC2), and the band's audition (PIC3)
+NO1	12000	12070	ESCENA 3, el pueblo con Jennifer (PIC4) y la mujer que pide dinero para la torre (PIC5)	SCENE 3, in town with Jennifer (PIC4) and the woman collecting money for the clock tower (PIC5)
+NO1	12090	12155	Dar dinero: con 10 centavos o nada, se va; de 25 para arriba da el folleto	Give money: with 10 cents or nothing, she leaves; from 25 up she gives the leaflet
+NO1	12170	12290	Mirar la torre, el cine o los alrededores; hablar con la mujer o con Jennifer	Look at the tower, the cinema or around; talk to the woman or to Jennifer
+NO1	12300	12300	Un resto: la línea dice «-12360». Es lo que quedaría de teclear «12300-12360» sin la orden delante (DELETE, por ejemplo). Si se ejecutara daría error; no se llega	A leftover: the line says "-12360". It is what would remain of typing "12300-12360" without the command in front (DELETE, for instance). It would give an error if run; it is never reached
+NO1	12310	12330	Irse (la mujer lo sigue) y escuchar el coche electoral	Leave (the woman follows him) and listen to the campaign car
+NO1	12500	12510	El folleto de la torre, PA = 1, con el teléfono de Jennifer	The leaflet about the tower, PA = 1, with Jennifer's phone number
+NO1	12990	13040	ESCENA 4, en casa: Biff y el coche destrozado (PIC6). Solo se lee	SCENE 4, at home: Biff and the wrecked car (PIC6). Only to be read
+NO1	13090	13170	ESCENA 5, la cena (PIC7): los padres cuentan cómo se conocieron. Es la pista de lo que hay que repetir en 1955	SCENE 5, dinner (PIC7): the parents tell how they met. It is the clue to what must happen again in 1955
+NO1	13210	13610	Mirar la televisión, la madre o el reloj; escuchar	Look at the television, mother or the clock; listen
+NO1	14010	14210	Irse a su habitación, o llamar antes a Jennifer o a Doc	Go to his room, or phone Jennifer or Doc first
+NO1	14900	15020	ESCENA 6, de noche (PIC8). NA = 1: el teléfono suena	SCENE 6, at night (PIC8). NA = 1: the phone is ringing
+NO1	15110	15810	Mirar el reloj, hablar, escuchar y coger el teléfono	Look at the clock, talk, listen and take the phone
+NO1	15910	15945	Hacer el equipaje: cinco cosas de doce. Las elegidas se borran de la lista; sin el folleto (PA = 0), su sitio está en blanco y no se puede elegir	Packing: five things out of twelve. The chosen ones vanish from the list; without the leaflet (PA = 0) its place is blank and cannot be chosen
+NO1	15950	15980	Adónde ir: solo Twin Pines sigue la aventura. El instituto y la torre son un final malo	Where to go: only Twin Pines goes on with the adventure. The school and the tower are a bad ending
+NO1	16010	16030	Contestar de noche: Doc pide la cámara de vídeo, VD = 1. Sin esto no hay experimento	Answer at night: Doc asks for the video camera, VD = 1. Without this there is no experiment
+NO1	16110	16200	No hacer nada: el teléfono calla. Si tampoco se habló con Doc por la mañana (DE = 1), se queda dormido y se acaba	Do nothing: the phone goes quiet. If he did not talk to Doc in the morning either (DE = 1), he falls asleep and that is the end
+NO1	17000	17030	ESCENA 7, el aparcamiento (PIC9): aparecen el DeLorean y Doc. Con la cámara, a la 8	SCENE 7, the car park (PIC9): the DeLorean and Doc appear. With the camera, on to 8
+NO1	17040	17060	Sin la cámara: tanto si va a por ella como si no, se acaba	Without the camera: whether he goes for it or not, it is over
+NO1	18000	18180	ESCENA 8, el experimento, que se lee entero (PIC10, 11, 12, 9, 13 y 14) hasta que llegan los terroristas (PIC15). VD vuelve a 0: la cámara está en el suelo	SCENE 8, the experiment, read from start to finish (PIC10, 11, 12, 9, 13 and 14) until the terrorists come (PIC15). VD goes back to 0: the camera is on the ground
+NO1	18190	18910	El menú con los terroristas encima: mirar, escuchar el corazón, y hablar o decir, que no le sale la voz	The menu with the terrorists upon him: look, listen to his heart, and talk or say, for which his voice fails
+NO1	19210	19250	Coger la pistola (sin balas), la cámara (VD = 1) o el monopatín, si lo traía	Take the pistol (no bullets), the camera (VD = 1) or the skateboard, if he brought it
+NO1	19310	19360	Adónde ir: el DeLorean es la única salida	Where to go: the DeLorean is the only way out
+NO1	19510	19510	Rendirse: se acaba	Surrender: it is over
+NO1	20000	20030	ESCENA 9, la huida a 140 km/h (PIC10)	SCENE 9, the escape at 140 km/h (PIC10)
+NO1	20100	20130	ESCENA 10, el granero (PIC16)	SCENE 10, the barn (PIC16)
+NO1	20210	20710	Mirar, hablar, escuchar y preguntar: lo toman por un zombi del espacio	Look, talk, listen and ask: they take him for a space zombie
+NO1	21010	21050	Salir: andando no, corriendo no; en el coche	Leave: not on foot, not running; by car
+NO1	21500	22410	ESCENA 11, el solar donde estará su casa (PIC17): mirar, escuchar (se acabó el plutonio) e ir al pueblo	SCENE 11, the empty lot where his house will be (PIC17): look, listen (out of plutonium) and go into town
+NO1	23000	23030	ESCENA 12, el pueblo en 1955 (PIC18)	SCENE 12, the town in 1955 (PIC18)
+NO1	23110	23810	Mirar, escuchar, preguntar, buscar un teléfono y coger el periódico con la fecha	Look, listen, ask, search for a phone and take the newspaper with the date
+NO1	23910	23960	Ir: la torre, no; el cine, si se lleva la cartera, y al salir es más tarde (EI = 1); la cafetería; o la casa de Doc, si se sabe la dirección (AD = 1)	Go: the tower, no; the cinema, if he has his wallet, and it is later when he comes out (EI = 1); the soda shop; or Doc's house, if he knows the address (AD = 1)
+NO1	24500	24530	ESCENA 13, la cafetería (PIC19)	SCENE 13, the soda shop (PIC19)
+NO1	24610	24870	Mirar; hablar con el dueño, que quiere que se pida algo primero. Pedir «Tab» o «Pepsi Free» no vale: el dueño no entiende esos nombres	Look; talk to the owner, who wants him to order first. Ordering "Tab" or "Pepsi Free" is no good: the owner does not understand those names
+NO1	24910	25110	Decir «una bebida sin azúcar» también es pedir (TU = 1); escuchar la gramola; buscar	Saying "a drink without sugar" is ordering too (TU = 1); listen to the jukebox; search
+NO1	25410	25510	Ir a la cabina, a la barra o a la calle; usar el teléfono	Go to the phone booth, the counter or outside; use the phone
+NO1	26000	26030	ESCENA 14, la cabina: no tiene dibujo (falta el PIC20). El menú va sin SAVE	SCENE 14, the phone booth: it has no picture (PIC20 is missing). The menu comes without SAVE
+NO1	26110	26940	Mirar el teléfono o el reloj de pulsera; escuchar; buscar en la guía la dirección de Doc (AD = 1); volver	Look at the phone or the wristwatch; listen; search the phone book for Doc's address (AD = 1); go back
+NO1	27010	27060	Llamar: sin el número no se puede; si se ha ido al cine, Doc contesta y se va directo a su casa (escena 18), sin pasar por el accidente del padre	Phone: impossible without the number; if he has been to the cinema, Doc answers and he goes straight to his house (scene 18), skipping his father's accident
+NO1	27500	27540	ESCENA 15, George y Biff en la cafetería (PIC21)	SCENE 15, George and Biff in the soda shop (PIC21)
+NO1	27600	28110	Mirar, hablar y preguntar a su padre, al dueño y a Goldie Wilson	Look at, talk to and ask his father, the owner and Goldie Wilson
+NO1	28210	28460	Seguir a su padre (escena 16) o ir a casa de Doc (18), aunque no se haya mirado la guía	Follow his father (scene 16) or go to Doc's house (18), even if he has not looked in the phone book
+NO1	29000	29000	Guarda las variables y carga NO2	Stores the variables and loads NO2
+NO1	40000	40000	Final malo: otra vez desde el título, o NEW, que borra el programa y deja el BASIC	Bad ending: again from the title, or NEW, which wipes the program and leaves BASIC
+NO*	45000	45050	Los errores: 53 (fichero que no está), 69 (error de lectura) y 68 (protegido), avisa y reintenta; 54 (ya abierto), solo pide la barra; cualquier otro, un pitido y otra vez lo mismo. Sin disco el error es el 70, así que pita y no dice qué pasa	Errors: 53 (missing file), 69 (read error) and 68 (write-protected), warns and tries again; 54 (already open), only asks for the space bar; any other, a beep and the same again. With no disk the error is 70, so it beeps and does not say what is wrong
+NO2	10000	10050	ESCENA 16, George espía subido a un árbol y se cae (PIC22). La primera pregunta de verdad: salvarlo o no	SCENE 16, George is peeping from a tree and falls (PIC22). The first question that matters: save him or not
+NO2	10100	10100	Salvarlo: TT = 1 (PIC23). Atropellan a Marty	Save him: TT = 1 (PIC23). Marty gets hit instead
+NO2	10150	10150	No salvarlo, sabiendo la dirección de Doc: los padres se conocen y va a casa de Doc. BF = 2: el final bueno ya no sale	Not save him, knowing Doc's address: the parents meet and he goes to Doc's. BF = 2: the good ending is lost
+NO2	10200	10200	No salvarlo sin la dirección: Marty desaparece (final 4)	Not save him without the address: Marty fades away (ending 4)
+NO2	10250	10400	ESCENA 17: despierta a oscuras; su madre, joven (PIC24)	SCENE 17: he wakes in the dark; his mother, young (PIC24)
+NO2	10450	10550	La cena con los Baines (PIC25)	Dinner with the Baines family (PIC25)
+NO2	10650	11160	Mirar, enseñar, hablar y preguntar por la calle de Doc	Look, show, talk and ask about Doc's street
+NO2	11350	11500	A casa de Doc, o quedarse a dormir, que es el final 3: todo era un sueño	To Doc's house, or stay the night, which is ending 3: it was all a dream
+NO2	11650	11900	ESCENA 18, la casa de Doc (PIC26)	SCENE 18, Doc's house (PIC26)
+NO2	12000	12150	Mirar: Doc lleva una tirita, y es la pista	Look: Doc has a plaster on his forehead, and that is the clue
+NO2	12250	12550	Enseñarle la foto, el carnet o el reloj, y hablarle del presidente Reagan: no se lo cree	Show him the photo, the licence or the watch, and tell him about President Reagan: he does not believe it
+NO2	12650	12650	Decir lo del golpe en el váter: es lo único que lo convence	Say the thing about hitting his head in the toilet: the only thing that convinces him
+NO2	12750	12950	Preguntar, buscar e ir: nada	Ask, search and go: nothing
+NO2	13100	13850	ESCENA 19, a por el DeLorean (PIC27)	SCENE 19, fetching the DeLorean (PIC27)
+NO2	14050	14050	Se llevan el coche. Con la cámara (VD) a la escena 20; sin ella, a la 24. Aquí se cambia de disco	They take the car. With the camera (VD) to scene 20; without it, to 24. The disk is changed here
+NO2	14200	14950	ESCENA 20, el vídeo (PIC28). Mirarlo o preguntar hace que Doc oiga lo de los 1,21 gigavatios	SCENE 20, the video (PIC28). Watching it or asking makes Doc hear about the 1.21 gigawatts
+NO2	15210	15210	La bifurcación del juego: con el folleto en el equipaje (MOT(1)), a la 21, el plan del rayo; sin él, a la 22, el conversor	The fork of the whole game: with the leaflet in the luggage (MOT(1)), to 21, the lightning plan; without it, to 22, the converter
+NO2	15250	15700	ESCENA 21, de dónde sacar 1,21 gigavatios. Mirar las cosas, el vídeo o el folleto	SCENE 21, where to get 1.21 gigawatts. Look at the things, the video or the leaflet
+NO2	15800	15950	Enseñar el folleto: el plan del rayo. Si se salvó al padre (TT) hay que arreglar lo de los padres, a la 23; si no, directo a la noche del rayo (SC = 39, en NO3)	Show the leaflet: the lightning plan. If he saved his father (TT) the parents must be brought together, to 23; if not, straight to the night of the lightning (SC = 39, in NO3)
+NO2	16010	16500	Hablar, preguntar por el plutonio o por otra energía, y buscar	Talk, ask about plutonium or other power, and search
+NO2	16750	16860	ESCENA 22: Doc ya tenía hecho un conversor. HEC = 1: por este camino no se llega al final bueno	SCENE 22: Doc had already built a converter. HEC = 1: the good ending cannot be reached this way
+NO2	16900	17100	ESCENA 23: en la foto falta la cabeza del hermano; hay que juntar a los padres antes del sábado	SCENE 23: his brother's head is missing from the photo; the parents must be brought together before Saturday
+NO2	17150	17250	ESCENA 24, sin la cámara: Doc mira el coche y Marty recuerda los 1,21 gigavatios. A la 22	SCENE 24, without the camera: Doc studies the car and Marty remembers the 1.21 gigawatts. On to 22
+NO2	17300	17450	ESCENA 25, con el conversor y sin haber salvado al padre: se va enseguida, y acaba en la Villa (final 5)	SCENE 25, with the converter and without having saved his father: he leaves at once, and ends up in the Village (ending 5)
+NO2	20000	20300	ESCENA 26, el instituto en 1955 (PIC29)	SCENE 26, the school in 1955 (PIC29)
+NO2	20310	20710	Mirar (el póster del baile pone PM = 1), hablar, escuchar	Look (the dance poster sets PM = 1), talk, listen
+NO2	21210	21210	Ir: si no se ha mirado el póster, no pasa nada y no se explica por qué	Go: if he has not looked at the poster, nothing happens and nothing explains why
+NO2	21500	22210	ESCENA 27, el comedor (PIC30). Hay que decirle a George que Lorraine quiere ir con él	SCENE 27, the cafeteria (PIC30). George must be told that Lorraine wants to go with him
+NO2	23000	23020	ESCENA 28, Biff molesta a Lorraine (PIC31): ayudarla o no	SCENE 28, Biff is bothering Lorraine (PIC31): help her or not
+NO2	23090	23120	ESCENA 29, ayudarla: llega Strickland	SCENE 29, helping her: Strickland comes
+NO2	23500	23520	ESCENA 30, no ayudarla: también llega Strickland. Las dos dan igual	SCENE 30, not helping her: Strickland comes too. Both are the same
+NO2	24000	24050	ESCENA 31, George se niega a invitarla (PIC41), y a NO3	SCENE 31, George refuses to ask her (PIC41), and on to NO3
+NO2	36200	36210	FINAL 3: despierta en su cama, era un sueño (PIC8)	ENDING 3: he wakes in his bed, it was a dream (PIC8)
+NO2	36600	36610	FINAL 4: se vuelve transparente y muere	ENDING 4: he turns transparent and dies
+NO2	36700	36740	FINAL 5: la pantalla en negativo; despierta en un sitio raro, ante el Número 2: él es el Número 6	ENDING 5: the screen in negative; he wakes in a strange place, before Number 2: he is Number 6
+NO2	46000	46000	De la escena 20 en adelante hace falta el disco 2: lo pide una vez (SS)	From scene 20 on disk 2 is needed: it asks for it once (SS)
+NO2	47000	47010	Volver a empezar: pide el disco 1 si hace falta	Start again: asks for disk 1 if needed
+NO3	24500	24515	ESCENA 32, de noche en la habitación de George (PIC33). Sin el walkman en el equipaje se salta hasta la 36 o la 37	SCENE 32, at night in George's room (PIC33). Without the cassette player in the luggage it skips to 36 or 37
+NO3	24520	24910	Mirar; hablar como Darth Vader; dar la orden (IU = 1)	Look; talk as Darth Vader; give the order (IU = 1)
+NO3	25510	25560	Usar el walkman, el secador (si se lleva) o el anestésico, que solo sale en la lista después de dar la orden y es la salida	Use the cassette player, the hair dryer (if he has it) or the anaesthetic, which is only listed after giving the order and is the way out
+NO3	26000	26910	ESCENA 33, George a la puerta de la cafetería (PIC34): enseñarle qué decir, y entrar	SCENE 33, George outside the soda shop (PIC34): teach him what to say, and go in
+NO3	27500	27540	ESCENA 34, George habla con Lorraine y llega Biff (PIC35)	SCENE 34, George talks to Lorraine and Biff arrives (PIC35)
+NO3	27550	27620	Cuatro respuestas: hablar o huir suman un punto malo (BF); el puñetazo no suma; la zancadilla da la persecución	Four answers: talking or running away add a bad point (BF); the punch adds none; tripping him up brings on the chase
+NO3	28000	28040	ESCENA 35, la persecución en monopatín (PIC36, 37 y 38)	SCENE 35, the skateboard chase (PIC36, 37 and 38)
+NO3	28100	28180	ESCENA 36, la maqueta de la torre (PIC39), solo con el plan del rayo	SCENE 36, the model of the tower (PIC39), only with the lightning plan
+NO3	28300	28350	ESCENA 37, Lorraine le pide que la lleve al baile (PIC40). Decir que no suma un punto malo y se salta el baile entero (DA = 1)	SCENE 37, Lorraine asks him to take her to the dance (PIC40). Saying no adds a bad point and skips the whole dance (DA = 1)
+NO3	28500	28530	ESCENA 38, el ensayo con George (PIC41, el mismo dibujo que la 31)	SCENE 38, the rehearsal with George (PIC41, the same picture as 31)
+NO3	28700	28750	ESCENA 39, el sábado: la carta a Doc (PIC42)	SCENE 39, Saturday: the letter to Doc (PIC42)
+NO3	28760	28790	La carta: en el bolsillo (TE = 1) o en el buzón (TE = 2) salva a Doc; dársela en mano, no	The letter: in the pocket (TE = 1) or in the postbox (TE = 2) saves Doc; handing it to him does not
+NO3	28800	28800	Sin haber salvado al padre, o si no se la invitó, directo a la 47	Without having saved his father, or if he did not ask her, straight to 47
+NO3	29000	29060	ESCENA 40, en el coche con Lorraine; llega Biff (PIC44). Apunta SC = 43, no 40	SCENE 40, in the car with Lorraine; Biff arrives (PIC44). It notes SC = 43, not 40
+NO3	29100	29130	ESCENA 41: pelear o huir acaban igual, en el maletero; huir suma un punto malo	SCENE 41: fighting and running away end the same, in the car boot; running away adds a bad point
+NO3	29200	29210	ESCENA 42, dentro del maletero, a oscuras	SCENE 42, inside the boot, in the dark
+NO3	29300	29370	ESCENA 43, fuera (PIC45): decir que no ayuda a su padre suma un punto malo; George tumba a Biff de todos modos	SCENE 43, out (PIC45): saying he will not help his father adds a bad point; George knocks Biff out anyway
+NO3	29500	29570	ESCENA 44, la guitarra (PIC46). Con más de dos puntos malos, Marty desaparece (final 4)	SCENE 44, the guitar (PIC46). With more than two bad points, Marty fades away (ending 4)
+NO3	29610	29810	Mirar la mano, la foto o a los padres; hablar	Look at his hand, the photo or his parents; talk
+NO3	29910	29910	Decir «¡George!»: es lo que hace seguir la escena	Say "George!": this is what moves the scene on
+NO3	30700	30720	El beso (PIC47)	The kiss (PIC47)
+NO3	31000	31040	ESCENA 45, ¿otra canción? (PIC49). Decir que no se salta la despedida; nada más	SCENE 45, one more song? (PIC49). Saying no skips the farewell; nothing else
+NO3	31100	31140	ESCENA 46, la despedida de los padres (PIC50)	SCENE 46, farewell to the parents (PIC50)
+NO3	31200	31220	ESCENA 47, delante de la torre (PIC51). Con el conversor, a la 50	SCENE 47, in front of the tower (PIC51). With the converter, to 50
+NO3	31230	31250	Si la carta está en el bolsillo, Doc la encuentra y la rompe; TE sigue valiendo 1	If the letter is in the pocket, Doc finds it and tears it up; TE is still 1
+NO3	31260	31710	El cable se suelta. Mirar, hablar, decir, escuchar	The cable comes loose. Look, talk, say, listen
+NO3	31715	31715	Un resto al que no se llega: la pregunta de la escena 45 copiada detrás de un GOTO	A leftover that is never reached: the question from scene 45 copied behind a GOTO
+NO3	32110	32110	Al DeLorean	To the DeLorean
+NO3	32500	32530	ESCENA 48, en el punto de salida (PIC52)	SCENE 48, at the starting point (PIC52)
+NO3	32610	33010	Mirar el contador: es lo que hace seguir, porque adelanta la llegada a la 1:24. Mirar el cielo o la torre, y escuchar	Look at the counter: this is what moves on, because it brings the arrival forward to 1:24. Look at the sky or the tower, and listen
+NO3	33410	33450	Ir a la máquina de Coca-Cola, o volver a la torre, que acaba en la Villa (final 5)	Go to the Coke machine, or back to the tower, which ends in the Village (ending 5)
+NO3	34000	34030	ESCENA 49, el motor no arranca, el rayo (PIC53)	SCENE 49, the engine will not start, the lightning (PIC53)
+NO3	34100	34160	ESCENA 50, la salida con el conversor (PIC53): siempre acaba en la Villa	SCENE 50, leaving with the converter (PIC53): it always ends in the Village
+NO3	34200	34240	ESCENA 51, 1985, la 1:24 (PIC54)	SCENE 51, 1985, 1:24 (PIC54)
+NO3	34310	34710	Mirar los alrededores o el reloj; escuchar	Look around or at the clock; listen
+NO3	35110	35210	Ir a casa (dos puntos malos: Doc se queda solo) o al centro comercial; usar la llave	Go home (two bad points: Doc is left on his own) or to the shopping centre; use the key
+NO3	35500	35550	ESCENA 52, Lone Pine (PIC55): se repite el tiroteo	SCENE 52, Lone Pine (PIC55): the shooting happens again
+NO3	35600	35620	ESCENA 53, sin carta: Doc ha muerto (PIC57). Dos puntos malos	SCENE 53, without a letter: Doc is dead (PIC57). Two bad points
+NO3	36000	36030	ESCENA 54, con carta: el chaleco antibalas (PIC56)	SCENE 54, with a letter: the bulletproof vest (PIC56)
+NO3	36100	36120	ESCENA 55, Doc se va al futuro (PIC10)	SCENE 55, Doc leaves for the future (PIC10)
+NO3	36200	36220	ESCENA 56, en su cama (PIC8). Con dos puntos malos o más, o sin haber salvado al padre, el final 2; si no, el 1	SCENE 56, in his bed (PIC8). With two bad points or more, or without having saved his father, ending 2; otherwise, ending 1
+NO3	36300	36400	FINAL 1, el bueno: la familia nueva (PIC59), y Doc vuelve a por ellos (PIC60 y 61)	ENDING 1, the good one: the new family (PIC59), and Doc comes back for them (PIC60 and 61)
+NO3	36500	36520	FINAL 2: todo sigue como siempre	ENDING 2: everything is as it always was
+NO3	36600	36610	FINAL 4: Marty desaparece	ENDING 4: Marty fades away
+NO3	36700	36740	FINAL 5: la Villa	ENDING 5: the Village
+NO3	40000	40010	Volver a empezar, con el disco 1, o NEW	Start again, with disk 1, or NEW
