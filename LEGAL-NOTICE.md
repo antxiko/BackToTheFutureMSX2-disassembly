@@ -4,7 +4,7 @@
 
 ## Who owns what
 
-**The game is not ours.** *Back to the Future (MSX2)* is a **Pony / Data West** game (1983) for the MSX. All rights over the game remain with
+**The game is not ours.** *Back to the Future (MSX2)* is a game by **Universal City Studios** (1985), **Pony Inc.** and **Data West** (1986) for the MSX. All rights over the game remain with
 their holders.
 
 **What is ours** are the tools in this repository, the comments in the listing,
