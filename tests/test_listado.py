@@ -1,4 +1,5 @@
 """Lo que se puede comprobar leyendo los discos, sin emulador, numpy ni PIL. Hace falta haber hecho `make listado`."""
+import hashlib
 import json
 import os
 import re
@@ -7,6 +8,7 @@ import unittest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "tools"))
+import arregla as A  # noqa: E402
 import basic as B  # noqa: E402
 import disco as D  # noqa: E402
 import formatos as F  # noqa: E402
@@ -34,8 +36,15 @@ class Discos(unittest.TestCase):
         self.assertEqual(set(s[1]), {0})
 
     def test_el_sector_malo(self):
-        """El sector 93 del disco 2, en mitad del PIC34, es una copia del 84."""
-        b = D.abre(2).b
+        """En los volcados que circulan, el sector 93 del disco 2, en mitad del PIC34, es una copia del 84. El nuestro esta arreglado."""
+        with open(os.path.join(RAIZ, D.DISCOS[2]), "rb") as f:
+            bien = f.read()
+        mal = A.estropea(bien)
+        self.assertEqual((hashlib.sha256(bien).hexdigest(), hashlib.sha256(mal).hexdigest()), (A.BUENO, A.MALO))
+        self.assertEqual(A.con(mal, A.SECTOR), bien)
+        self.assertLess(F.pic(34, 2)[4], 6)
+        self.assertGreater(F.pic(34, crudo=D.Disco(mal).lee("PIC34"))[4], 6)
+        b = D.Disco(mal).b
         rep = {}
         for i in range(720):
             rep.setdefault(b[i * 512:i * 512 + 512], []).append(i)
@@ -70,9 +79,8 @@ class Dibujos(unittest.TestCase):
             an, al, f, p, sobra = F.pic(n, d)
             self.assertEqual((an, al in (110, 111)) if n else (an, al), (377, True) if n else (495, 145))
             self.assertLess(max(f), 8)
-            if n != 34:                                                # el del sector malo se pasa 38 puntos
-                self.assertLess(sobra, 6)
-                self.assertLessEqual(len(D.lee("PIC%d" % n, d)) - p, 256)
+            self.assertLess(sobra, 6)
+            self.assertLessEqual(len(D.lee("PIC%d" % n, d)) - p, 256)
 
     def test_repetidos(self):
         """PIC8 y PIC10 estan en los dos discos con los mismos puntos."""

@@ -9,13 +9,12 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arregla  # noqa: E402
 import disco as D  # noqa: E402
 import formatos as F  # noqa: E402
 import lienzo as L  # noqa: E402
 import modelo  # noqa: E402
 from partida import PARTIDAS  # noqa: E402
-
-BUENO = "PIC34 tal como esta en el otro volcado, [f].dsk"
 
 
 def ampliada(im, k=2):
@@ -83,17 +82,15 @@ def negativo():
     return fuera[0]
 
 
-def reparado(camino):
-    """El PIC34 de otro volcado, para ensenar lo que falta en el nuestro: un sector."""
-    b = D.Disco(camino).lee("PIC34")
-    an, al, f, _, _ = F.pic(34, crudo=b)
+def danado():
+    """El PIC34 como sale en los volcados que circulan: con un sector que es copia de otro (tools/arregla.py)."""
     from PIL import Image
+    with open(os.path.join(D.RAIZ, D.DISCOS[2]), "rb") as g:
+        b = D.Disco(arregla.estropea(g.read())).lee("PIC34")
+    an, al, f, _, _ = F.pic(34, crudo=b)
     im = Image.frombytes("P", (an, al), f)
     im.putpalette([c * 255 // 7 for t in F.PALETA for c in t] + [0] * 744)
     return ampliada(im)
-
-
-OTRO = "FERPECT/FERPECT MSX2/MSX MSX2 - Games [HACK & TRAINER]/Back To The Future - Pony Canyon (1986)(Pony Canyon)(JP)[f].dsk"
 
 
 def main():
@@ -104,9 +101,7 @@ def main():
     r["final_5_negativo"] = negativo()
     r["todos_los_dibujos"] = hoja()
     r["todos_los_dibujos_peq"] = r["todos_los_dibujos"].resize([v // 2 for v in r["todos_los_dibujos"].size], 4)     # 4: BOX
-    o = os.path.join(os.path.expanduser("~/Documents"), OTRO)
-    if os.path.exists(o):
-        r["pic_34_bueno"] = reparado(o)
+    r["pic_34_danado"] = danado()
     for n, im in r.items():
         im.save(os.path.join(c, n + ".png"), optimize=True)
     print("%d imagenes en %s" % (len(r), c))

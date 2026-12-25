@@ -2,7 +2,7 @@
 
 ## Rebuilding the disks
 
-The disks are not distributed. With yours in the root as `bttf_1.dsk` (sha1 `b5c0612860f6f0f3bcf3d515384c6f45c4d35e3a`) and `bttf_2.dsk` (sha1 `cae6007bbcd20ccd98221045776c844768407b83`):
+The disks are not distributed. With yours in the root as `bttf_1.dsk` (sha1 `b5c0612860f6f0f3bcf3d515384c6f45c4d35e3a`) and `bttf_2.dsk` (sha1 `4ac31fa584e18754941fb6369e7e1acd24085c4c`):
 
     make comprueba    # the sha256 of the two dumps
     make              # the listings, the two disks put together byte for byte and the checks
@@ -10,6 +10,10 @@ The disks are not distributed. With yours in the root as `bttf_1.dsk` (sha1 `b5c
     make web          # the pages, with Jekyll
 
 The listings, the names and the comments are in Spanish.
+
+The second disk going around (sha1 `cae6007bbcd20ccd98221045776c844768407b83`) has [one sector read wrongly](SECRETS-AND-BUGS.html). If yours is that one, mend it first:
+
+    python3 tools/arregla.py bttf_2.dsk
 
 ## The figures of the machine code
 

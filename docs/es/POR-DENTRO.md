@@ -2,12 +2,16 @@
 
 ## Rehacer los disquetes
 
-Los disquetes no se distribuyen. Con los tuyos en la raíz como `bttf_1.dsk` (sha1 `b5c0612860f6f0f3bcf3d515384c6f45c4d35e3a`) y `bttf_2.dsk` (sha1 `cae6007bbcd20ccd98221045776c844768407b83`):
+Los disquetes no se distribuyen. Con los tuyos en la raíz como `bttf_1.dsk` (sha1 `b5c0612860f6f0f3bcf3d515384c6f45c4d35e3a`) y `bttf_2.dsk` (sha1 `4ac31fa584e18754941fb6369e7e1acd24085c4c`):
 
     make comprueba    # el sha256 de los dos volcados
     make              # los listados, los dos disquetes montados byte a byte y las comprobaciones
     make test         # las pruebas (las del juego necesitan gcc y las ROM de un MSX2 japonés)
     make web          # las páginas, con Jekyll
+
+El segundo disquete que circula (sha1 `cae6007bbcd20ccd98221045776c844768407b83`) trae [un sector mal leído](SECRETOS-Y-FALLOS.html). Si el tuyo es ese, arréglalo antes:
+
+    python3 tools/arregla.py bttf_2.dsk
 
 ## Las cifras del código máquina
 

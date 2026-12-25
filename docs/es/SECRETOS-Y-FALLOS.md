@@ -38,17 +38,17 @@ Antes de enseñar el título, el programa mira un sector del disquete que está 
 - Una línea que dice solo «-12360»: lo que quedaría de una orden de borrar mal tecleada.
 - **La fecha de los dibujos es de 1996**, y la de los programas, de 1986. *Suposición nuestra:* el reloj del ordenador iba diez años adelantado.
 
-## Nuestro volcado tiene una herida
+## El volcado que circula tiene una herida
 
-![como está](../imagenes/pic_34.png)
+![como sale](../imagenes/pic_34_danado.png)
 
-![como debía ser](../imagenes/pic_34_bueno.png)
+![como es](../imagenes/pic_34.png)
 
-*Arriba, el dibujo 34 en nuestro disquete; debajo, el bueno.*
+*Arriba, el dibujo 34 en los disquetes que circulan; debajo, como es.*
 
-Un sector del segundo disquete está mal leído, y ese dibujo sale partido. El bueno lo hemos sacado de otro volcado. Es el único dañado.
+Un sector del segundo disquete está mal leído, y ese dibujo sale partido. **El nuestro lo hemos arreglado** con el sector de otro volcado. Es el único dañado. Para arreglar el tuyo hay [una orden](POR-DENTRO.html).
 
-Y el primero tiene dentro la partida de alguien, **grabada el 11 de octubre de 1993**.
+Y el primer disquete tiene dentro la partida de alguien, **grabada el 11 de octubre de 1993**.
 
 ## Los otros volcados
 

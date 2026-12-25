@@ -38,17 +38,17 @@ Before showing the title, the program looks at a sector of the disk in an empty 
 - A line that only says "-12360": what would be left of a mistyped order to delete.
 - **The pictures are dated 1996**, and the programs, 1986. *A guess of ours:* the computer's clock was ten years ahead.
 
-## Our dump has a wound
+## The dump going around has a wound
+
+![as it comes out](imagenes/pic_34_danado.png)
 
 ![as it is](imagenes/pic_34.png)
 
-![as it should be](imagenes/pic_34_bueno.png)
+*Top, picture 34 on the disks going around; bottom, as it is.*
 
-*Top, picture 34 on our disk; bottom, the good one.*
+One sector of the second disk was read wrongly, and that picture comes out split. **We have mended ours** with the sector from another dump. It is the only one damaged. To mend yours there is [a command](UNDER-THE-HOOD.html).
 
-One sector of the second disk was read wrongly, and that picture comes out split. We took the good one from another dump. It is the only one damaged.
-
-And the first has somebody's game inside, **saved on 11 October 1993**.
+And the first disk has somebody's game inside, **saved on 11 October 1993**.
 
 ## The other dumps
 

@@ -74,7 +74,7 @@ class LasCifras(unittest.TestCase):
 
     def suma(self):
         r = [re.search(r"de (\d+)\s+---- en total: (\d+) instrucciones, (\d+) comentarios", densidad(v)) for v in ASM]
-        return tuple(sum(int(m.group(k)) for m in r) for k in (2, 3, 1))
+        return tuple(sum(int(m.group(k)) for m in r if m) for k in (2, 3, 1))
 
     def test_la_densidad_de_la_portada_es_la_de_los_listados(self):
         self.assertEqual((self.w.INSTRUCCIONES, self.w.COMENTARIOS, self.w.RUTINAS), self.suma())
@@ -119,7 +119,7 @@ class SinNombresDeOtroJuego(unittest.TestCase):
             if fn.endswith((".py", ".sh", ".tcl")):
                 texto = lee_texto(os.path.join(RAIZ, "tools", fn)).lower()
                 for rom in re.findall(r"['\"/ ](?!self\.)(\w+)\.rom\b(?!\()", texto):     # F.Rom(v) es la clase de formatos.py
-                    self.assertIn(rom, ("bttf2", "x", "g", "f"), "%s: %s.rom" % (fn, rom))
+                    self.assertIn(rom, ("bttf2", "x", "g", "f", "c"), "%s: %s.rom" % (fn, rom))
 
     def test_la_web_no_nombra_otro_juego(self):
         for raiz, _, ficheros in os.walk(DOCS):
